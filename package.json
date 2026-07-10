@@ -1,0 +1,35 @@
+{
+  "name": "syntalink-mailing",
+  "version": "0.1.0",
+  "description": "Cœur réutilisable du système de mailing Syntalink : blocs éditables, rendu HTML e-mail, envoi par lots (Resend), webhook (stats), désinscription HMAC, campagnes programmées et séquences drip. Logique pure/portable — chaque app fournit sa couche base de données par injection.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "email",
+    "newsletter",
+    "resend",
+    "drip",
+    "syntalink"
+  ],
+  "author": "Syntalink",
+  "license": "MIT",
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5",
+    "vitest": "^4.1.8"
+  }
+}
