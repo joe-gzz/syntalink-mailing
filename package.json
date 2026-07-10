@@ -8,8 +8,14 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "bin": {
+    "syntalink-mailing": "./bin/mailing.mjs"
+  },
   "files": [
-    "src"
+    "src",
+    "bin",
+    "scaffold",
+    "INSTALL.md"
   ],
   "scripts": {
     "test": "vitest run",

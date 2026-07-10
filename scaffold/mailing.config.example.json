@@ -1,0 +1,8 @@
+{
+  "productName": "Mon App",
+  "tables": ["email_campaigns", "campaign_sends", "email_events", "campaign_templates", "sequence_enrollments"],
+  "optInTable": "profiles",
+  "optInColumn": "marketing_opt_in",
+  "cronPath": "/api/cron/marketing",
+  "registrePath": ""
+}
