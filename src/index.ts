@@ -1,7 +1,7 @@
 // syntalink-mailing — cœur réutilisable du système de mailing Syntalink.
 // Logique pure/portable. La couche base de données est fournie par l'app (injection).
 
-export type { Brand, Recipient, CampaignProps, RenderableCampaign } from "./types";
+export type { Brand, LibellesGabarit, Recipient, CampaignProps, RenderableCampaign } from "./types";
 
 // Rendu
 export { esc, emailLayout, ctaButton } from "./render/layout";

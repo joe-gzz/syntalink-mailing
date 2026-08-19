@@ -13,6 +13,29 @@ export type Brand = {
   contactPath?: string; // chemin de contact (def. /contact)
 };
 
+/**
+ * Le CHROME du gabarit — tout ce que l'enveloppe dit d'elle-même, hors contenu de l'e-mail.
+ *
+ * 🔴 POURQUOI CE TYPE EXISTE. Ces phrases étaient écrites en français dans le gabarit, donc
+ * une app servant DEUX langues envoyait un corps anglais dans une enveloppe française :
+ * `lang="fr"`, « Vous recevez cet e-mail car… », « Se désinscrire · Nous contacter ». Le
+ * défaut le plus visible se trouvait dans la partie que personne ne relit.
+ *
+ * Tout est optionnel et les défauts restent le français : une app qui ne passe rien n'a rien
+ * à changer. `raisonEnvoi` reçoit la phrase COMPLÈTE, nom du produit compris — le socle ne
+ * fabrique pas de phrases, il place ce qu'on lui donne.
+ */
+export type LibellesGabarit = {
+  /** Attribut `lang` du document (déf. "fr"). Les lecteurs d'écran s'en servent. */
+  lang?: string;
+  /** « Vous recevez cet e-mail car vous êtes inscrit·e aux actualités de X. » */
+  raisonEnvoi?: string;
+  /** Libellé du lien de désinscription (déf. « Se désinscrire »). */
+  desinscription?: string;
+  /** Libellé du lien de contact (déf. « Nous contacter »). */
+  contact?: string;
+};
+
 /** Un destinataire résolu. `firstName` sert à la personnalisation `{prénom}`. */
 export type Recipient = { userId: string; email: string; firstName?: string };
 

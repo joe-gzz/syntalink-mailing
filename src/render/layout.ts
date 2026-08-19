@@ -1,4 +1,4 @@
-import type { Brand } from "../types";
+import type { Brand, LibellesGabarit } from "../types";
 
 // Layout de marque pour les e-mails. HTML e-mail-safe (tables, CSS inline, serif).
 // Les couleurs/nom viennent de la `Brand` (défauts « or » de Syntalink).
@@ -15,18 +15,41 @@ export function esc(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
+/*
+  🔴 LES DÉFAUTS RESTENT LE FRANÇAIS, ET C'EST VOULU. Une app déjà en service ne passe pas
+  `libelles` : son rendu doit être identique au caractère près, sinon la mise à jour du socle
+  devient une régression silencieuse pour tout le monde. Le nouveau comportement se demande.
+*/
+const LIBELLES_PAR_DEFAUT = {
+  lang: "fr",
+  desinscription: "Se désinscrire",
+  contact: "Nous contacter",
+} as const;
+
 export function emailLayout(
   brand: Brand,
-  opts: { title: string; bodyHtml: string; unsubscribeUrl: string; preheader?: string },
+  opts: {
+    title: string;
+    bodyHtml: string;
+    unsubscribeUrl: string;
+    preheader?: string;
+    libelles?: LibellesGabarit;
+  },
 ): string {
   const accent = brand.accent ?? DEF.accent;
   const ink = brand.ink ?? DEF.ink;
   const cream = brand.cream ?? DEF.cream;
   const muted = brand.muted ?? DEF.muted;
   const contact = `${brand.siteUrl}${brand.contactPath ?? "/contact"}`;
-  const { title, bodyHtml, unsubscribeUrl, preheader } = opts;
+  const { title, bodyHtml, unsubscribeUrl, preheader, libelles } = opts;
+  const lang = libelles?.lang ?? LIBELLES_PAR_DEFAUT.lang;
+  const desinscription = libelles?.desinscription ?? LIBELLES_PAR_DEFAUT.desinscription;
+  const libelleContact = libelles?.contact ?? LIBELLES_PAR_DEFAUT.contact;
+  const raisonEnvoi =
+    libelles?.raisonEnvoi ??
+    `Vous recevez cet e-mail car vous êtes inscrit·e aux actualités de ${esc(brand.productName)}.`;
   return `<!doctype html>
-<html lang="fr">
+<html lang="${esc(lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,11 +68,11 @@ ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;"
 ${bodyHtml}
       </td></tr>
       <tr><td style="padding:20px 32px 28px;border-top:1px solid #ece6da;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:${muted};line-height:1.6;">
-        <p style="margin:0 0 8px;">Vous recevez cet e-mail car vous êtes inscrit·e aux actualités de ${esc(brand.productName)}.</p>
+        <p style="margin:0 0 8px;">${raisonEnvoi}</p>
         <p style="margin:0;">
-          <a href="${esc(unsubscribeUrl)}" style="color:${muted};text-decoration:underline;">Se désinscrire</a>
+          <a href="${esc(unsubscribeUrl)}" style="color:${muted};text-decoration:underline;">${esc(desinscription)}</a>
           &nbsp;·&nbsp;
-          <a href="${esc(contact)}" style="color:${muted};text-decoration:underline;">Nous contacter</a>
+          <a href="${esc(contact)}" style="color:${muted};text-decoration:underline;">${esc(libelleContact)}</a>
         </p>
         ${brand.tagline ? `<p style="margin:10px 0 0;color:#b8b2a6;">${esc(brand.productName)} — ${esc(brand.tagline)}.</p>` : ""}
       </td></tr>
